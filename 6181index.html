@@ -1,0 +1,11 @@
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('강의 만족도 조사')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+function processForm(formData) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  sheet.appendRow([new Date(), formData.name, formData.date, formData.course, formData.newThing, formData.impression, formData.apply]);
+  return "다음 교육에 또 만나요~";
+}
